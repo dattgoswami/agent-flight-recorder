@@ -35,13 +35,24 @@ logs; it does not make a system compliant by itself. See
 
 ## 60 seconds
 
+Download `flightrec` for macOS or Linux from the
+[latest release](https://github.com/dattgoswami/agent-flight-recorder/releases/latest) and put it on
+your PATH. For example, on an Apple silicon Mac:
+
 ```bash
-cargo build --release          # single binary: target/release/flightrec
-./demo.sh                      # the whole story, in one run
+curl -L https://github.com/dattgoswami/agent-flight-recorder/releases/latest/download/flightrec-aarch64-apple-darwin.tar.gz | tar xz flightrec
+./flightrec --version
 ```
 
-Instrument any agent (zero-dependency Python SDK included, or emit JSON lines
-from anything):
+Or build it from a checkout with Rust, and watch the whole story in one run:
+
+```bash
+cargo build --release          # single binary: target/release/flightrec
+./demo.sh
+```
+
+Instrument any agent with the zero-dependency Python SDK (`pip install flightrec-capture`), or emit
+JSON lines from anything:
 
 ```python
 from flightrec_capture import FlightRecorder
