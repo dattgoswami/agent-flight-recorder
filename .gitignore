@@ -2,6 +2,7 @@
 /demo-out
 __pycache__/
 *.pyc
+*.egg-info/
 # never commit signing keys
 *.key.json
 
