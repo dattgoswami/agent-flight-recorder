@@ -1,0 +1,17 @@
+[package]
+name = "flightrec-core"
+description = "Core library for the Agent Flight Recorder: RFC 8785 canonical JSON, hash-chained episodes, RFC 6962 Merkle proofs, Ed25519 evidence manifests, and signed improvement gates."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+ed25519-dalek.workspace = true
+getrandom.workspace = true
+ryu.workspace = true
+hex.workspace = true
+thiserror.workspace = true
+time.workspace = true

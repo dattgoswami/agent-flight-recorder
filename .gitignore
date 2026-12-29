@@ -1,0 +1,10 @@
+/target
+/demo-out
+__pycache__/
+*.pyc
+# never commit signing keys
+*.key.json
+
+.DS_Store
+.idea/
+.vscode/

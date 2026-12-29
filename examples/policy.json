@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "kind": "gate_policy",
+  "primary": {
+    "metric": "success",
+    "better": "higher",
+    "min_delta": 0.15,
+    "min_samples": 5
+  },
+  "guardrails": [
+    {
+      "metric": "cost_usd",
+      "better": "lower",
+      "max_regress": 0.005
+    }
+  ]
+}
