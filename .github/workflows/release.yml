@@ -1,0 +1,49 @@
+name: Release
+
+# Push a tag like v0.1.0 to build the binaries and publish a GitHub release.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - { os: macos-latest, target: aarch64-apple-darwin }
+          - { os: macos-latest, target: x86_64-apple-darwin }
+          - { os: ubuntu-latest, target: x86_64-unknown-linux-musl }
+          - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-musl }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y musl-tools
+      - run: rustup target add ${{ matrix.target }}
+      - run: cargo build --release --locked -p flightrec-cli --target ${{ matrix.target }}
+      # The Intel build can't be relied on to run on the ARM Mac runner.
+      - if: matrix.target != 'x86_64-apple-darwin'
+        run: target/${{ matrix.target }}/release/flightrec --version
+      - run: tar -czf flightrec-${{ matrix.target }}.tar.gz LICENSE README.md -C target/${{ matrix.target }}/release flightrec
+      - uses: actions/upload-artifact@v7
+        with:
+          name: flightrec-${{ matrix.target }}
+          path: flightrec-${{ matrix.target }}.tar.gz
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          merge-multiple: true
+      - run: sha256sum flightrec-*.tar.gz > SHA256SUMS
+      - run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes flightrec-*.tar.gz SHA256SUMS
+        env:
+          GH_TOKEN: ${{ github.token }}
