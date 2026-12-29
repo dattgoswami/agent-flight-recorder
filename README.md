@@ -4,6 +4,11 @@
 a signed, recomputable verdict on whether it got better.** The black box for the agent
 economy.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dattgoswami/agent-flight-recorder/main/docs/overview-dark.svg">
+  <img alt="Agent events are written to a hash-chained episode file, combined into a Merkle root, and sealed in a signed manifest that anyone can verify, replay, prove, gate or anchor." src="https://raw.githubusercontent.com/dattgoswami/agent-flight-recorder/main/docs/overview-light.svg">
+</picture>
+
 Your agent issued a $4,200 refund at 03:47 last night. The customer says it
 promised more. Your vendor says the logs were edited. Your auditor asks how
 you know v1.5 is safer than v1.4. `grep` answers none of these. Evidence does:
